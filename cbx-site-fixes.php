@@ -23,7 +23,8 @@ define( 'CBXSF_VERSION', '1.11.0' );
  */
 function cbxsf_embed_hosts() {
 	return array(
-		'link.chiropipe.com',          // HighLevel white-label (CHIROBASIX): calendars + forms
+		'link.chiropipe.com',          // HighLevel white-label (CHIROBASIX), before December 2026: calendars + forms
+		'link.myengage.ai',            // HighLevel white-label (ENGAGE): calendars + forms
 		'widgets.leadconnectorhq.com', // HighLevel widgets / chat
 		'api.leadconnectorhq.com',     // HighLevel booking/form iframe (canonical)
 		'link.msgsndr.com',            // HighLevel form_embed.js host
@@ -80,7 +81,7 @@ function cbxsf_sync_rocket_options() {
 		return;
 	}
 	$hosts   = apply_filters( 'cbxsf_lazyload_excluded_src', cbxsf_embed_hosts() );
-	$scripts = array( 'form_embed.js', 'leadconnectorhq.com', 'msgsndr.com', 'chiropipe.com' );
+	$scripts = array( 'form_embed.js', 'leadconnectorhq.com', 'msgsndr.com', 'chiropipe.com', 'myengage.ai' );
 	$changed = false;
 	foreach ( array( 'exclude_lazyload' => $hosts, 'delay_js_exclusions' => $scripts, 'exclude_defer_js' => $scripts ) as $key => $adds ) {
 		$cur = isset( $settings[ $key ] ) && is_array( $settings[ $key ] ) ? $settings[ $key ] : array();
